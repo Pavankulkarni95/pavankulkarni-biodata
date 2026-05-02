@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pavan Kumar S Kulkarni – Biodata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d5a0;
+      --gold-pale: #f5edd8;
+      --crimson: #8b1a1a;
+      --cream: #fdf8f0;
+      --dark: #1a1208;
+      --mid: #3d2b0f;
+      --text: #2c1f0e;
+      --border: rgba(201,168,76,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ---- BACKGROUND ---- */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 90% 90%, rgba(139,26,26,0.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    /* ---- HEADER ---- */
+    header {
+      text-align: center;
+      padding-bottom: 48px;
+      animation: fadeDown 1s ease both;
+    }
+
+    .deity-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 3rem;
+      color: var(--crimson);
+      letter-spacing: 0.12em;
+      margin-bottom: 28px;
+      opacity: 0.85;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      max-width: 180px;
+    }
+    .ornament-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .ornament-diamond-sm {
+      width: 4px; height: 4px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 4vw, 2.2rem);
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      margin: 16px 0 8px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* ---- PHOTO GRID ---- */
+    .photo-section {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+      margin: 48px 0;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201,168,76,0.4);
+      pointer-events: none;
+      border-radius: 2px;
+    }
+
+    .photo-main {
+      grid-row: span 2;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      background: linear-gradient(135deg, #e8d5a0 0%, #d4b87a 40%, #c9a84c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-main .photo-placeholder { height: 500px; }
+    .photo-sm .photo-placeholder { height: 244px; }
+
+    .photo-icon {
+      font-size: 4rem;
+      opacity: 0.3;
+      color: var(--mid);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 16px 14px;
+      background: linear-gradient(transparent, rgba(26,18,8,0.7));
+      color: var(--gold-pale);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    /* ---- SECTIONS ---- */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 32px 28px;
+      position: relative;
+      animation: fadeUp 1s ease both;
+      backdrop-filter: blur(4px);
+    }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.25s; }
+    .card:nth-child(4) { animation-delay: 0.35s; }
+
+    .card-full {
+      grid-column: span 2;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 28px; right: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      gap: 12px;
+    }
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      flex-shrink: 0;
+      min-width: 100px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    /* ---- HIGHLIGHT BANNER ---- */
+    .highlight-banner {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--mid) 0%, var(--dark) 100%);
+      color: var(--gold-pale);
+      border-radius: 3px;
+      padding: 36px 40px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1s 0.1s ease both;
+    }
+    .highlight-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .highlight-banner::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border: 1px solid rgba(201,168,76,0.2);
+      pointer-events: none;
+      border-radius: 2px;
+    }
+
+    .stat-item {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-value {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.75;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    /* ---- CONTACT CARD ---- */
+    .contact-card {
+      background: var(--gold-pale);
+      border: 1px solid var(--gold-light);
+    }
+    .contact-card::before {
+      background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .contact-text { flex: 1; }
+    .contact-name {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .contact-number {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 32px;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 650px) {
+      .page { padding: 40px 20px 60px; }
+      .photo-section { grid-template-columns: 1fr; }
+      .photo-main { grid-row: auto; }
+      .photo-main .photo-placeholder { height: 320px; }
+      .photo-sm .photo-placeholder { height: 200px; }
+      .sections-grid { grid-template-columns: 1fr; }
+      .card-full, .highlight-banner { grid-column: span 1; }
+      .highlight-banner { flex-wrap: wrap; padding: 28px 20px; }
+      .stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="deity-line">Sri Lakshmi Venkateswara Prasanna</div>
+
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond-sm"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-diamond-sm"></div>
+      <div class="ornament-line"></div>
+    </div>
+
+    <h1>Pavan Kumar S Kulkarni</h1>
+    <div class="subtitle">Matrimonial Biodata</div>
+
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond-sm"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-diamond-sm"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </header>
+
+  <!-- PHOTO GRID -->
+  <div class="photo-section">
+    <div class="photo-frame photo-main">
+      <img src="main.jpg" alt="Pavan Kumar S Kulkarni" style="width:100%; height:500px; object-fit:cover; object-position:center top; display:block;" />
+      <div class="photo-caption">Pavan Kumar S Kulkarni</div>
+    </div>
+    <div class="photo-frame photo-sm">
+      <img src="Picture2.jpg" alt="Pavan Kumar" style="width:100%; height:244px; object-fit:cover; object-position:center top; display:block;" />
+    </div>
+    <div class="photo-frame photo-sm">
+      <img src="Picture3.jpg" alt="Pavan Kumar" style="width:100%; height:244px; object-fit:cover; object-position:center top; display:block;" />
+    </div>
+  </div>
+
+  <!-- QUICK STATS -->
+  <div class="sections-grid">
+
+    <div class="highlight-banner">
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value">5.45ft</div>
+        <div class="stat-label">Height</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value">B.E.</div>
+        <div class="stat-label">Education</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value">18.5L</div>
+        <div class="stat-label">CTC (Per Annum)</div>
+      </div>
+    </div>
+
+    <!-- PERSONAL DETAILS -->
+    <div class="card">
+      <div class="section-title">Personal Details</div>
+
+      <div class="detail-row">
+        <span class="detail-label">Date of Birth</span>
+        <span class="detail-value">27 May 1995</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Time of Birth</span>
+        <span class="detail-value">12:50 AM</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Place of Birth</span>
+        <span class="detail-value">Koppal</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Height</span>
+        <span class="detail-value">5.45 ft</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Brother</span>
+        <span class="detail-value">1 (Elder, Married)</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Sister</span>
+        <span class="detail-value">None</span>
+      </div>
+    </div>
+
+    <!-- ASTROLOGICAL DETAILS -->
+    <div class="card">
+      <div class="section-title">Astrological Details</div>
+
+      <div class="detail-row">
+        <span class="detail-label">Caste</span>
+        <span class="detail-value">Brahmin (Smartha)<br><small style="font-size:0.85em;color:var(--gold)">Shankara Mutt</small></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Gotra</span>
+        <span class="detail-value">Moudgalya (ಮೌದ್ಗಲ್ಯ)</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Rashi</span>
+        <span class="detail-value">Mesha (Aries)</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Nakshatra</span>
+        <span class="detail-value">Bharani</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Charana</span>
+        <span class="detail-value">4 (Madhya Nadi)</span>
+      </div>
+    </div>
+
+    <!-- PROFESSIONAL DETAILS -->
+    <div class="card card-full">
+      <div class="section-title">Professional Details</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0; align-items: start;">
+        <div style="display:flex; flex-direction:column; gap:8px; border-right: 1px solid rgba(201,168,76,0.15); padding-right: 24px;">
+          <span class="detail-label">Education</span>
+          <span class="detail-value" style="text-align:left; font-size:1.2rem;">B.E. in ISE</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; border-right: 1px solid rgba(201,168,76,0.15); padding: 0 24px;">
+          <span class="detail-label">Designation</span>
+          <span class="detail-value" style="text-align:left; font-size:1.2rem;">Technical Lead</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; border-right: 1px solid rgba(201,168,76,0.15); padding: 0 24px;">
+          <span class="detail-label">Company</span>
+          <span class="detail-value" style="text-align:left; font-size:1.05rem; line-height:1.35;">Aumovio SE India<br><small style="font-size:0.82em; color:var(--gold); font-family:'Jost';">(Formerly Continental Automotive)</small></span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding-left: 24px;">
+          <span class="detail-label">Location</span>
+          <span class="detail-value" style="text-align:left; font-size:1.05rem;">Bengaluru<br><small style="font-size:0.82em; color:var(--gold); font-family:'Jost';">Kanakpura Road</small></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAMILY DETAILS -->
+    <div class="card">
+      <div class="section-title">Family Details</div>
+
+      <div class="detail-row">
+        <span class="detail-label">Father</span>
+        <span class="detail-value">Srinivas Rao Kulkarni<br><small style="font-size:0.8em; color:var(--gold); font-family:'Jost';">Retired BSNL Employee</small></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Mother</span>
+        <span class="detail-value">Pushpavathi<br><small style="font-size:0.8em; color:var(--gold); font-family:'Jost';">Housewife</small></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Address</span>
+        <span class="detail-value" style="font-size:0.9rem; line-height:1.5;">Sri Sapthagiri Nilaya,<br>Near Banni Katti,<br>Koppal – 583231</span>
+      </div>
+    </div>
+
+    <!-- CONTACT DETAILS -->
+    <div class="card contact-card">
+      <div class="section-title">Contact Details</div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <div class="contact-name">Father's Number</div>
+          <div class="contact-number">94498 23090</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <div class="contact-name">Mother's Number</div>
+          <div class="contact-number">94495 51129</div>
+        </div>
+      </div>
+      <div class="contact-item" style="margin-top:8px;">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <div class="contact-name">Current City</div>
+          <div class="contact-number" style="font-size:0.95rem;">Bengaluru, Karnataka</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sections-grid -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond-sm"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-diamond-sm"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <div class="footer-text" style="margin-top:20px;">
+      
+    </div>
+  </footer>
+
+</div><!-- /page -->
+</body>
+</html>
